@@ -58,5 +58,5 @@ All keys are described in the [repository README](https://github.com/mustafaerga
 
 ## Also available
 
-IntelliJ IDEA: MyDebug Multi Server AI on the JetBrains Marketplace ·
+IntelliJ IDEA: [JetBrains Marketplace](https://plugins.jetbrains.com/plugin/36654-mydebug-multi-server-ai) ·
 Source: [github.com/mustafaergan/multiserver](https://github.com/mustafaergan/multiserver) · Apache-2.0
