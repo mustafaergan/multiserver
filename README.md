@@ -13,12 +13,14 @@ your AI coding agent start, restart and inspect them through MCP.
   `restart_server`, `tail_log`, `start_profile`, `start_all`, `stop_all` and `clean`.
 - **IntelliJ IDEA tool window** – the same list with start, stop, restart, open in browser, show log and attach
   debugger.
+- **VS Code panel** – the same list as an extension, in [`vscode/`](vscode/README.md); both editors talk to the same
+  daemon.
 
 ## How it fits together
 
 ```
 AI agent ──stdio──▶ multiserver mcp ─┐
-IntelliJ tool window ────────────────┼─▶ daemon (one per user, loopback + token) ─▶ Tomcat, Tomcat, Tomcat …
+IntelliJ / VS Code panel ────────────┼─▶ daemon (one per user, loopback + token) ─▶ Tomcat, Tomcat, Tomcat …
 command line ────────────────────────┘
 ```
 

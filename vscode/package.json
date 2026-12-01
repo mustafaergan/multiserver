@@ -1,0 +1,88 @@
+{
+  "name": "mydebug-multi-server-ai",
+  "displayName": "MyDebug Multi Server AI",
+  "description": "Run several Tomcat servers side by side, one per repository and git branch, and let your AI agent start and inspect them through MCP.",
+  "version": "0.1.0",
+  "publisher": "optona",
+  "license": "Apache-2.0",
+  "icon": "images/icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mustafaergan/multiserver"
+  },
+  "bugs": {
+    "url": "https://github.com/mustafaergan/multiserver/issues"
+  },
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other",
+    "Debuggers"
+  ],
+  "keywords": [
+    "tomcat",
+    "mcp",
+    "ai agent",
+    "git worktree",
+    "java"
+  ],
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "panel": [
+        {
+          "id": "multiServer",
+          "title": "Multi Server",
+          "icon": "media/view.svg"
+        }
+      ]
+    },
+    "views": {
+      "multiServer": [
+        {
+          "type": "webview",
+          "id": "multiServer.view",
+          "name": "Multi Server"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "multiServer.show",
+        "title": "Multi Server: Show"
+      },
+      {
+        "command": "multiServer.editConfiguration",
+        "title": "Multi Server: Edit servers.json"
+      },
+      {
+        "command": "multiServer.connectAgent",
+        "title": "Multi Server: Connect an AI Agent"
+      }
+    ],
+    "configuration": {
+      "title": "MyDebug Multi Server AI",
+      "properties": {
+        "multiServer.javaHome": {
+          "type": "string",
+          "default": "",
+          "description": "Java 17 or newer that runs the Multi Server daemon. Empty: the JDKs of the Java extension, then JAVA_HOME, then java on the PATH. The servers themselves use the javaHome of servers.json."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "copy-server": "node scripts/copy-server.js",
+    "compile": "tsc -p ./",
+    "vscode:prepublish": "npm run copy-server && npm run compile",
+    "package": "vsce package --no-dependencies"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.90.0",
+    "@vscode/vsce": "^3.0.0",
+    "typescript": "^5.4.0"
+  }
+}
