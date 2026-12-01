@@ -1,0 +1,38 @@
+<idea-plugin>
+    <id>com.optona.multiserver</id>
+    <name>MyDebug Multi Server AI</name>
+    <vendor url="https://github.com/mustafaergan">Optona</vendor>
+
+    <description><![CDATA[
+    <p>Run several Tomcat servers side by side &mdash; one per repository, and one more per git branch when you need
+    it &mdash; and let your AI coding agent start, restart and inspect them through MCP.</p>
+    <ul>
+      <li><b>Many repositories, one list</b> &mdash; describe your web applications once in <code>servers.json</code>
+          (repository folder, build command, WAR or exploded folder, context path). Each one gets its own Tomcat
+          instance and its own free port; nothing is written into your Tomcat installation.</li>
+      <li><b>Branches side by side</b> &mdash; start another branch of the same repository and it is built in a separate
+          git worktree and served on another port. Your working folder is never switched.</li>
+      <li><b>Stale marker</b> &mdash; an instance started from an older commit or another branch is flagged until you
+          restart it.</li>
+      <li><b>Profiles</b> &mdash; name a combination such as "payment work: orders on feature-pay, billing on main" and
+          start it with one call, in dependency order.</li>
+      <li><b>Built for AI agents</b> &mdash; a local MCP server gives Claude Code, Cursor, Codex and other agents the
+          tools <code>status</code>, <code>start_server</code>, <code>restart_server</code>, <code>tail_log</code> and
+          more, so parallel agents can each run their own branch without stepping on each other.</li>
+      <li><b>Debugger and logs</b> &mdash; every instance has a debug port; attach the debugger or open the console log
+          from the tool window.</li>
+      <li><b>Stays on your machine</b> &mdash; servers listen on localhost only, and agents can run only what your
+          <code>servers.json</code> defines.</li>
+    </ul>
+    <p>Open the <i>Multi Server</i> tool window at the bottom of the IDE.</p>
+    ]]></description>
+
+    <depends>com.intellij.modules.platform</depends>
+    <depends>com.intellij.modules.java</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <toolWindow id="Multi Server" anchor="bottom" icon="/icons/multiServer.svg"
+                    factoryClass="com.optona.multiserver.MultiServerToolWindowFactory"/>
+        <notificationGroup id="MyDebug Multi Server" displayType="BALLOON"/>
+    </extensions>
+</idea-plugin>
