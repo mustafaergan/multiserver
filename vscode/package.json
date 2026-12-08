@@ -2,7 +2,7 @@
   "name": "mydebug-multi-server-ai",
   "displayName": "MyDebug Multi Server AI",
   "description": "Run several Tomcat servers side by side, one per repository and git branch, and let your AI agent start and inspect them through MCP.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "publisher": "optona",
   "license": "Apache-2.0",
   "icon": "images/icon.png",
