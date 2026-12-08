@@ -289,6 +289,11 @@ public final class Manager {
             inst = new Instance(id);
             instances.put(id, inst);
         }
+        if (!own && inst.branch != null && !inst.branch.equals(branch)) {
+            // "feature/x" and "feature_x" share a folder name; reusing the worktree would serve the other branch.
+            throw new ToolException("Branch \"" + branch + "\" maps to the same instance as \"" + inst.branch + "\" ("
+                + id + "). " + (inst.state.active() ? "Stop it, then run clean first." : "Run clean first."));
+        }
         inst.server = def.name;
         if (!inst.state.active()) {
             inst.branch = own ? null : branch;

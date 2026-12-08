@@ -171,7 +171,13 @@ function tryConnect(): Promise<Connection | undefined> {
             resolve(undefined);
             return;
         }
-        const socket = net.connect({ host: '127.0.0.1', port: Number(info.port) });
+        const port = Number(info?.port);
+        if (!Number.isInteger(port) || port <= 0 || port > 65535) {
+            // A damaged daemon.json: treat it like no daemon, so a new one is started.
+            resolve(undefined);
+            return;
+        }
+        const socket = net.connect({ host: '127.0.0.1', port });
         socket.once('error', () => resolve(undefined));
         socket.once('connect', async () => {
             const connection = new Connection(socket);

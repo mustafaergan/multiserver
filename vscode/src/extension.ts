@@ -124,12 +124,14 @@ class MultiServerView implements vscode.WebviewViewProvider {
         const media = vscode.Uri.joinPath(this.context.extensionUri, 'media');
         view.webview.options = { enableScripts: true, localResourceRoots: [media] };
         view.webview.html = this.html(view.webview, media);
-        view.webview.onDidReceiveMessage(m => this.receive(m));
+        view.webview.onDidReceiveMessage(m => this.receive(m).catch(e =>
+            vscode.window.showErrorMessage(`${TITLE}: ${message(e)}`)));
         view.onDidChangeVisibility(() => { if (view.visible) this.refresh(); });
         view.onDidDispose(() => {
             this.view = undefined;
             this.dispose();
         });
+        this.dispose();
         this.timer = setInterval(() => { if (this.view?.visible) this.refresh(); }, 2000);
     }
 

@@ -38,6 +38,11 @@ tasks.jar {
     }
 }
 
+// The only test source is the end-to-end program (run with :core:e2e); "build" must not fail for lack of unit tests.
+tasks.test {
+    failOnNoDiscoveredTests = false
+}
+
 val unpackTomcat = tasks.register<Sync>("unpackTomcat") {
     from({ tomcatDist.map { zipTree(it) } })
     into(layout.buildDirectory.dir("tomcat"))

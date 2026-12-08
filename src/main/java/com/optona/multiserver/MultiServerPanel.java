@@ -7,6 +7,7 @@ import com.intellij.execution.executors.DefaultDebugExecutor;
 import com.intellij.execution.remote.RemoteConfiguration;
 import com.intellij.execution.remote.RemoteConfigurationType;
 import com.intellij.icons.AllIcons;
+import com.intellij.ide.ActivityTracker;
 import com.intellij.ide.BrowserUtil;
 import com.intellij.notification.NotificationGroupManager;
 import com.intellij.notification.NotificationType;
@@ -91,6 +92,8 @@ final class MultiServerPanel extends SimpleToolWindowPanel implements Disposable
         ActionToolbar toolbar = ActionManager.getInstance().createActionToolbar("MultiServerToolbar", actions(), false);
         toolbar.setTargetComponent(this);
         setToolbar(toolbar.getComponent());
+        // Re-evaluate the buttons at once; otherwise the first click after selecting a row can hit a disabled button.
+        table.getSelectionModel().addListSelectionListener(e -> ActivityTracker.getInstance().inc());
 
         poll = AppExecutorUtil.getAppScheduledExecutorService().scheduleWithFixedDelay(this::refreshIfVisible, 0, 2, TimeUnit.SECONDS);
     }
@@ -131,7 +134,7 @@ final class MultiServerPanel extends SimpleToolWindowPanel implements Disposable
             footer.setText(text);
             footer.setIcon(text == null ? null : AllIcons.General.Warning);
             footer.setVisible(text != null);
-        }, ModalityState.any());
+        }, ModalityState.any(), project.getDisposed());
     }
 
     private Map<String, Object> selected() {

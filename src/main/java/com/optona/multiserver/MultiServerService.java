@@ -22,6 +22,7 @@ import java.util.Map;
  */
 @Service(Service.Level.APP)
 public final class MultiServerService implements Disposable {
+    private final Object installLock = new Object();
     private Client client;
     private boolean installed;
 
@@ -49,7 +50,15 @@ public final class MultiServerService implements Disposable {
      * from the plugin folder: on Windows it would lock the jar and block the next plugin update. The launcher gives
      * AI agents a command that stays the same when the IDE or the plugin moves.
      */
-    public synchronized Path install() throws IOException {
+    public Path install() throws IOException {
+        // A lock of its own: call() holds the service's lock for as long as a tool runs, and the Connect an AI Agent
+        // dialog calls this on the UI thread.
+        synchronized (installLock) {
+            return installLocked();
+        }
+    }
+
+    private Path installLocked() throws IOException {
         Path bin = Home.dir().resolve("bin");
         Path jar = bin.resolve("multiserver-server.jar");
         if (installed) return jar;
